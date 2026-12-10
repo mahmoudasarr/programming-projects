@@ -1,5 +1,7 @@
+#include <cstddef>
 #include <iostream>
 #include <string>
+
 
 class Person {
  private:
@@ -36,7 +38,8 @@ class Person {
     std::string input;
     std::cout << "Enter contact Email: ";
     std::cin >> input;
-    if (input.length() >= 6) {
+
+    if (input.length() >= 6 && input.find('@') != std::string::npos) {
       email = input;
       return true;
     } else {
